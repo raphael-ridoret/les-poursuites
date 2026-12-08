@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compagnie Les Poursuites, théâtre amateur à Chantenay (Nantes)</title>
+<meta name="description" content="Troupe de théâtre amateur à Chantenay, Nantes. Prochain spectacle les 23 et 24 janvier. Atelier d'essai gratuit le lundi soir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..900;1,6..96,500..900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --nuit:#000; --scene:#120c0a; --velours:#7a0e1a; --velours-clair:#a3182a; --velours-sombre:#4a0610;
+    --poursuite:#ffe9a8; --laiton:#c9a14a; --planche:#5a3a24; --papier:#f6efe2;
+    --serif:"Bodoni Moda",Didot,Georgia,serif;
+    --mono:"Courier Prime","Courier New",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--nuit);color:var(--papier);font-family:var(--mono);font-size:1.1rem;line-height:1.6}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--poursuite);outline-offset:4px;border-radius:999px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+
+  .demo{background:var(--poursuite);color:#000;font-size:.9rem;text-align:center;padding:.55rem 1rem}
+  .demo a{font-weight:700}
+
+  .top{position:relative;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.6rem;max-width:1200px;margin:0 auto;background:var(--nuit)}
+  .logo{font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.35rem;text-decoration:none;color:var(--poursuite)}
+  .top nav{display:flex;gap:1.5rem;align-items:center;font-size:.98rem}
+  .top nav a{text-decoration:none}
+  .top nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:6px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.8rem 1.7rem;border-radius:999px;background:var(--poursuite);color:#000;font-family:var(--mono);font-weight:700;text-decoration:none;font-size:1.05rem;transition:background .2s,transform .2s}
+  .btn:hover{background:#fff;transform:translateY(-2px)}
+  .btn--ghost{background:transparent;color:var(--poursuite);border:2px solid var(--poursuite)}
+  .btn--ghost:hover{background:var(--poursuite);color:#000}
+  .btn--small{min-height:44px;padding:.5rem 1.1rem;font-size:.95rem}
+
+  /* LA SCÈNE */
+  .stage{position:relative;min-height:min(96vh,860px);overflow:hidden;background:
+      radial-gradient(ellipse 46% 58% at 50% 46%,rgba(255,233,168,.30),rgba(255,233,168,.06) 60%,transparent 72%),
+      radial-gradient(ellipse 120% 70% at 50% 0%,#2a1712,var(--scene) 70%);
+    display:grid;place-items:center;padding:7rem 1.5rem 9rem}
+  .valance{position:absolute;top:0;left:0;right:0;height:110px;z-index:22;pointer-events:none}
+  .curtain{position:absolute;top:0;bottom:0;width:51%;z-index:20;pointer-events:none;
+    background:repeating-linear-gradient(90deg,var(--velours-sombre) 0,var(--velours) 18px,var(--velours-clair) 34px,var(--velours) 50px,var(--velours-sombre) 68px);
+    box-shadow:inset 0 -60px 80px rgba(0,0,0,.45)}
+  .curtain--l{left:0;border-bottom-right-radius:0;animation:openL 1.9s cubic-bezier(.6,.05,.25,1) .5s forwards}
+  .curtain--r{right:0;animation:openR 1.9s cubic-bezier(.6,.05,.25,1) .5s forwards}
+  @keyframes openL{to{width:14%;border-bottom-right-radius:100% 62%}}
+  @keyframes openR{to{width:14%;border-bottom-left-radius:100% 62%}}
+  .tie{position:absolute;z-index:21;width:34px;height:34px;border-radius:50%;background:var(--laiton);box-shadow:0 0 0 5px rgba(201,161,74,.35);top:58%;opacity:0;animation:tie .4s ease 2.2s forwards}
+  .tie--l{left:calc(14% - 46px)}
+  .tie--r{right:calc(14% - 46px)}
+  @keyframes tie{to{opacity:1}}
+  .floor{position:absolute;left:-10%;right:-10%;bottom:-140px;height:260px;border-radius:50%;background:radial-gradient(ellipse at 50% 20%,#7a5234,var(--planche) 55%,#2b1a10);z-index:1;box-shadow:0 -6px 0 #3a2416}
+
+  .bill{position:relative;z-index:10;text-align:center;max-width:760px}
+  .company{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--laiton);margin:0 0 1rem}
+  h1{font-family:var(--serif);font-weight:800;font-optical-sizing:auto;font-size:clamp(3rem,8vw,6.6rem);line-height:.95;margin:0;color:var(--poursuite);letter-spacing:-.01em}
+  h1 em{font-weight:500;display:block;font-size:.5em;color:var(--papier);margin-bottom:.3em}
+  .genre{margin:1.2rem auto 2rem;max-width:44ch}
+  .dates{display:flex;justify-content:center;gap:1rem;margin:0 0 2.2rem;flex-wrap:wrap;list-style:none;padding:0}
+  .dates li{width:112px;height:112px;border-radius:50%;border:2px solid var(--laiton);display:grid;place-content:center;text-align:center;line-height:1.1}
+  .dates b{font-family:var(--serif);font-size:2.3rem;font-weight:800;color:var(--poursuite);display:block}
+  .dates small{font-size:.85rem}
+  .actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+  .price-note{margin:1.1rem 0 0;font-size:.95rem;color:#d8cdb8}
+
+  /* Sections */
+  section{position:relative;padding:6rem 0;scroll-margin-top:1rem}
+  h2{font-family:var(--serif);font-weight:800;font-size:clamp(2.4rem,5.5vw,4.2rem);line-height:1;margin:0 0 1.3rem;color:var(--poursuite)}
+  h2 em{font-weight:500}
+  p{margin:0 0 1rem;max-width:60ch}
+
+  /* Ton premier atelier : les actes, sur une courbe */
+  .atelier{background:var(--velours-sombre);border-radius:50% 50% 0 0 / 70px 70px 0 0;margin-top:-50px}
+  .atelier .lead{max-width:56ch}
+  .acts{position:relative;margin-top:3rem}
+  .acts svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .acts ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;position:relative}
+  .acts li:nth-child(odd){margin-top:5rem}
+  .acts .num{width:86px;height:86px;border-radius:50%;background:var(--poursuite);color:#000;display:grid;place-content:center;text-align:center;font-family:var(--serif);font-weight:800;font-size:1.35rem;line-height:1;margin-bottom:1rem}
+  .acts .num small{display:block;font-family:var(--mono);font-weight:700;font-size:.78rem;margin-top:.2rem}
+  .acts h3{font-family:var(--serif);font-style:italic;font-size:1.45rem;margin:0 0 .4rem;color:var(--poursuite)}
+  .acts p{font-size:1rem}
+  .atelier .cta-row{margin-top:3rem;display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+
+  /* Tarifs : jetons ronds */
+  .tarifs{background:var(--scene)}
+  .tokens{display:flex;gap:2.2rem;flex-wrap:wrap;margin-top:2.4rem;align-items:center}
+  .token{width:250px;height:250px;border-radius:50%;display:grid;place-content:center;text-align:center;padding:1.5rem;border:2px dashed var(--laiton)}
+  .token--main{background:var(--poursuite);color:#000;border:none;width:280px;height:280px}
+  .token .what{font-family:var(--serif);font-style:italic;font-size:1.3rem;margin:0}
+  .token .amount{font-family:var(--serif);font-weight:900;font-size:3.6rem;line-height:1;margin:.3rem 0}
+  .token .who{font-size:.92rem;margin:0}
+  .tarifs .after{margin-top:2.2rem}
+
+  /* FAQ en bulles */
+  .faq{background:var(--nuit)}
+  .bubbles{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem;margin-top:2rem}
+  details{background:#1d1411;border-radius:28px;padding:0 1.6rem;border:1px solid #3a2a22}
+  details[open]{background:var(--papier);color:#000}
+  summary{cursor:pointer;list-style:none;padding:1.2rem 2rem 1.2rem 0;font-family:var(--serif);font-weight:700;font-size:1.3rem;line-height:1.25;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:0;top:1rem;font-size:1.7rem;transition:transform .25s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding-bottom:1.2rem;margin:0}
+
+  /* Distribution */
+  .troupe{background:var(--velours);border-radius:0 0 50% 50% / 0 0 70px 70px;padding-bottom:7rem}
+  .cast{list-style:none;margin:2.2rem 0 0;padding:0;max-width:720px}
+  .cast li{display:flex;align-items:baseline;gap:.8rem;padding:.55rem 0;font-size:1.08rem}
+  .cast .role{font-family:var(--serif);font-style:italic;font-size:1.2rem}
+  .cast .dots{flex:1;border-bottom:2px dotted rgba(255,233,168,.55);transform:translateY(-.3rem)}
+  .cast .name{font-weight:700;color:var(--poursuite);text-align:right}
+  .troupe .note{margin-top:1.6rem;font-size:.95rem}
+
+  /* Accès */
+  .acces .grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+  .acces ul{margin:0;padding-left:1.2rem}
+  .acces li{margin-bottom:.7rem}
+
+  /* Final */
+  .finale{text-align:center;padding:7rem 0 8rem;background:radial-gradient(ellipse 50% 70% at 50% 100%,rgba(255,233,168,.25),transparent 70%)}
+  .finale h2{font-size:clamp(2.8rem,8vw,6rem)}
+  .finale p{margin:0 auto 2rem}
+  .finale .actions{justify-content:center}
+
+  footer{padding:2rem 0 6rem;font-size:.95rem;color:#cfc4ae;border-top:1px solid #2a201b}
+  footer p{max-width:74ch}
+
+  .sticky{display:none}
+
+  @media (max-width:860px){
+    .top nav{display:none}
+    .stage{padding:6.5rem 2.4rem 8rem;min-height:0}
+    @keyframes openL{to{width:5%;border-bottom-right-radius:100% 50%}}
+    @keyframes openR{to{width:5%;border-bottom-left-radius:100% 50%}}
+    .tie{display:none}
+    .genre{font-size:1rem}
+    .company{font-size:1.05rem}
+    .dates li{width:92px;height:92px}
+    .dates b{font-size:1.9rem}
+    .acts ol{grid-template-columns:1fr;gap:2rem}
+    .acts li:nth-child(odd){margin-top:0}
+    .acts li{display:grid;grid-template-columns:86px 1fr;gap:1.1rem;align-items:start}
+    .acts .num{margin:0}
+    .acts svg{display:none}
+    .bubbles,.acces .grid{grid-template-columns:1fr}
+    .tokens{justify-content:center}
+    .token{width:220px;height:220px}
+    .token--main{width:250px;height:250px}
+    .cast li{flex-wrap:wrap}
+    section{padding:4.5rem 0}
+    .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(0,0,0,.92)}
+    .sticky .btn{display:flex;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .curtain{animation:none}
+    .curtain--l{width:14%;border-bottom-right-radius:100% 62%}
+    .curtain--r{width:14%;border-bottom-left-radius:100% 62%}
+    .tie{animation:none;opacity:1}
+    .btn{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo">Site d'exemple fait par Raphael Ridoret, à Rezé. La troupe est inventée, votre association non. <a href="mailto:raphael.ridoret.contact@gmail.com?subject=Un%20site%20pour%20notre%20association">Me demander le même</a></div>
+
+<main>
+  <header class="top">
+    <a class="logo" href="#">Les Poursuites</a>
+    <nav aria-label="Menu">
+      <a href="#atelier">Monter sur scène</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#troupe">La troupe</a>
+      <a href="#acces">Venir</a>
+      <a class="btn btn--small" href="#reserver">Réserver ma place</a>
+    </nav>
+  </header>
+<div class="stage">
+
+  <svg class="valance" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H1200V62 Q1150 110 1100 62 Q1050 110 1000 62 Q950 110 900 62 Q850 110 800 62 Q750 110 700 62 Q650 110 600 62 Q550 110 500 62 Q450 110 400 62 Q350 110 300 62 Q250 110 200 62 Q150 110 100 62 Q50 110 0 62Z" fill="#7a0e1a"/>
+    <path d="M0 62 Q50 110 100 62 Q150 110 200 62 Q250 110 300 62 Q350 110 400 62 Q450 110 500 62 Q550 110 600 62 Q650 110 700 62 Q750 110 800 62 Q850 110 900 62 Q950 110 1000 62 Q1050 110 1100 62 Q1150 110 1200 62" fill="none" stroke="#c9a14a" stroke-width="4"/>
+  </svg>
+  <div class="curtain curtain--l" aria-hidden="true"></div>
+  <div class="curtain curtain--r" aria-hidden="true"></div>
+  <span class="tie tie--l" aria-hidden="true"></span>
+  <span class="tie tie--r" aria-hidden="true"></span>
+  <div class="floor" aria-hidden="true"></div>
+
+  <div class="bill">
+    <p class="company">La Compagnie Les Poursuites présente</p>
+    <h1><em>une comédie en trois actes</em>Les Valises de Madame Pinson</h1>
+    <p class="genre">Une vieille dame refuse de quitter sa maison de Chantenay. Ses trois enfants arrivent avec des valises. Personne ne repartira avec les siennes.</p>
+    <ul class="dates">
+      <li><b>23</b><small>janvier<br>20h30</small></li>
+      <li><b>24</b><small>janvier<br>20h30</small></li>
+      <li><b>25</b><small>janvier<br>15h00</small></li>
+    </ul>
+    <div class="actions">
+      <a class="btn" href="#reserver">Réserver ma place</a>
+      <a class="btn btn--ghost" href="#atelier">Monter sur scène avec nous</a>
+    </div>
+    <p class="price-note">10 €, 6 € pour les moins de 18 ans. À la Grange de Chantenay.</p>
+  </div>
+</div>
+
+<section class="atelier" id="atelier">
+  <div class="wrap">
+    <h2>Ton premier atelier, <em>en quatre actes</em></h2>
+    <p class="lead">Tous les lundis de 19h30 à 22h. Tu n'as jamais joué ? La moitié de la troupe non plus, avant d'arriver. Personne ne te demandera de monter seul sur scène le premier soir.</p>
+    <div class="acts">
+      <ol>
+        <li><div class="num">I<small>19h30</small></div><div><h3>Le cercle</h3><p>On se met en rond, chacun dit son prénom et ce qu'il a mangé à midi. Odile t'accueille.</p></div></li>
+        <li><div class="num">II<small>19h45</small></div><div><h3>Le réveil</h3><p>Échauffement du corps et de la voix. On fait des bruits bizarres, tous ensemble, donc personne ne se sent ridicule.</p></div></li>
+        <li><div class="num">III<small>20h30</small></div><div><h3>À deux</h3><p>Petites improvisations par deux, sans texte à apprendre. Tu joues avec quelqu'un qui est là depuis longtemps.</p></div></li>
+        <li><div class="num">IV<small>21h45</small></div><div><h3>Le rideau</h3><p>Une tisane, et chacun dit ce qu'il a aimé. Tu décides ensuite si tu reviens lundi prochain.</p></div></li>
+      </ol>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="#reserver">Venir à un atelier d'essai</a>
+      <span>Gratuit, sans inscription préalable, adultes dès 16 ans.</span>
+    </div>
+  </div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="wrap">
+    <h2>Ce que ça coûte</h2>
+    <p>Pour l'année entière, de septembre à juin, avec le spectacle de fin de saison.</p>
+    <div class="tokens">
+      <div class="token"><p class="what">Jeunes</p><p class="amount">95 €</p><p class="who">16 à 18 ans</p></div>
+      <div class="token token--main"><p class="what">Adultes</p><p class="amount">160 €</p><p class="who">la saison, le plus choisi</p></div>
+      <div class="token"><p class="what">Le spectacle</p><p class="amount">10 €</p><p class="who">la place, 6 € réduit</p></div>
+    </div>
+    <p class="after">Paiement en trois fois possible. Si le prix vous retient, parlez-en à Odile, sans gêne : la troupe a toujours trouvé une solution.</p>
+  </div>
+</section>
+
+<section class="faq" id="questions">
+  <div class="wrap">
+    <h2>Avant de franchir la porte</h2>
+    <div class="bubbles">
+      <details><summary>J'ai un trac terrible, c'est grave ?</summary><p>C'est même la raison pour laquelle beaucoup viennent. On commence en groupe, jamais seul face aux autres.</p></details>
+      <details><summary>Faut-il apprendre beaucoup de texte ?</summary><p>Pas en atelier. Pour le spectacle, chacun choisit la taille de son rôle, de trois répliques à un premier rôle.</p></details>
+      <details><summary>Je n'aime pas être sur scène, je peux aider autrement ?</summary><p>Oui. Lumières, costumes, décors, billetterie : la moitié de la magie se passe en coulisses.</p></details>
+      <details><summary>Y a-t-il un âge limite ?</summary><p>Aucun, dès 16 ans. Notre doyenne a 81 ans et elle connaît tout le monde par son prénom.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="troupe" id="troupe">
+  <div class="wrap">
+    <h2>Distribution, <em>par ordre d'entrée en scène</em></h2>
+    <ul class="cast">
+      <li><span class="role">La metteuse en scène</span><span class="dots"></span><span class="name">Odile</span></li>
+      <li><span class="role">Madame Pinson</span><span class="dots"></span><span class="name">Lucette, 81 ans</span></li>
+      <li><span class="role">Le fils aîné</span><span class="dots"></span><span class="name">Karim</span></li>
+      <li><span class="role">La lumière et les poursuites</span><span class="dots"></span><span class="name">Bastien</span></li>
+      <li><span class="role">Les costumes</span><span class="dots"></span><span class="name">Maëlle et sa machine à coudre</span></li>
+      <li><span class="role">Toi, peut-être</span><span class="dots"></span><span class="name">la saison prochaine</span></li>
+    </ul>
+    <p class="note">Sur le vrai site d'une troupe, ici viennent des photos des répétitions.</p>
+  </div>
+</section>
+
+<section class="acces" id="acces">
+  <div class="wrap grid">
+    <div>
+      <h2>La Grange de Chantenay</h2>
+      <p>Notre salle de répétition et de spectacle, en haut de la butte, derrière l'église. Une soixantaine de places, pas une de mauvaise.</p>
+    </div>
+    <ul>
+      <li>En bus, arrêt au pied de la butte, puis cinq minutes de montée.</li>
+      <li>À vélo, des arceaux devant l'entrée.</li>
+      <li>Salle accessible en fauteuil, par la porte de côté. Prévenez-nous, on vous garde une place au premier rang.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="finale" id="reserver">
+  <div class="wrap">
+    <h2>Le rideau se lève à 20h30.</h2>
+    <p>Pour réserver une place ou venir à un atelier, écrivez-nous en disant quoi et combien. Odile répond dans la journée.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:troupe@lespoursuites.example?subject=R%C3%A9servation">Réserver ma place</a>
+      <a class="btn btn--ghost" href="mailto:troupe@lespoursuites.example?subject=Atelier%20d'essai">Venir à un atelier</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Troupe fictive, site de démonstration.</strong> La Compagnie Les Poursuites, la Grange de Chantenay, Odile, Lucette et les autres n'existent pas : ce site montre ce que peut devenir celui d'une association de Nantes ou de Rezé.</p>
+    <p>Conçu et codé par Raphael Ridoret. Une association à présenter ? <a href="mailto:raphael.ridoret.contact@gmail.com">raphael.ridoret.contact@gmail.com</a></p>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn" href="#reserver">Réserver ma place</a></div>
+</body>
+</html>
